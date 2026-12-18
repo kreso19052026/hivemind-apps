@@ -30,6 +30,7 @@
     <a href="#roles">Main, Helper, Monitor</a>
     <a href="#big-model">5. Big Model</a>
     <a href="#team">6. Team</a>
+    <a href="#knowledge">Knowledge: your documents</a>
     <a href="#connect">7. Connect: other apps</a>
     <a href="#ask">Ask about text</a>
     <a href="#settings">8. Useful settings</a>
@@ -82,7 +83,7 @@
       <ul>
         <li><b>Catalog:</b> every row says <b>Fits this device</b>, <b>Fits with Big Model</b> (with your helpers) or <b>Too big</b>. Search, filter by kind (chat, reads pictures, voice and embeddings), <b>Only what fits</b>, sort by size. Select several and download them together; you accept each model's license first.</li>
         <li><b>Add from a Hugging Face link:</b> paste a link to a <code>.gguf</code> file to add a model that isn't in the catalog. The download is checked like the others.</li>
-        <li><b>On this device:</b> what's stored; delete to free space; <b>Send to…</b> copies a model to a paired device over Wi‑Fi (or to all helpers at once).</li>
+        <li><b>On this device:</b> what's stored; delete to free space; <b>Send to…</b> copies a model to a paired device over the network (or to all helpers at once).</li>
         <li><b>Other devices:</b> what your other devices have; the main device can delete a helper's model.</li>
       </ul>
       <p class="note">A good start: <b>Qwen3 4B Instruct</b> on a laptop or a strong phone, <b>Qwen3 1.7B</b> on an older phone, <b>Qwen3-VL 2B</b> for pictures.</p>
@@ -91,7 +92,7 @@
     <section id="devices">
       <h2>4. Add your devices</h2>
       <ol>
-        <li>Put all devices on the <b>same Wi‑Fi</b> and start HiveMind on each.</li>
+        <li>Put all devices on the <b>same network</b> and start HiveMind on each.</li>
         <li>On the device you're adding (a phone): <b>Show pairing code</b> (Devices screen, or Status on a helper).</li>
         <li>On the main device (the laptop): <b>Devices → Add device</b>. Pick the phone under <b>Found nearby</b> and type the 6-digit code, or scan the QR code with another phone.</li>
         <li>Accept on the phone. From then on they recognise each other, even when IP addresses change. A device added by the main device becomes a <b>Helper</b> by itself.</li>
@@ -106,7 +107,7 @@
         <li>A device that knows the password is added without asking. To be asked anyway: <b>Ask me before accepting</b> in its Settings. After 5 wrong passwords a device refuses the password for a while.</li>
       </ul>
       <h3>Limits for a device</h3>
-      <p>On the main device: <b>Devices → a device → Limits</b>. <b>Processor</b>: use at most a share of its processor (fewer threads). <b>Memory</b>: give Big Model and Team at most a share of its RAM. <b>Skip it when busy</b>: leave it out of new jobs while its processor is busier than you set (phones report only HiveMind's own use).</p>
+      <p>On the main device: <b>Devices → a device → Limits</b>. <b>Processor</b>: use at most a share of its processor (fewer threads). <b>Memory</b>: give Big Model and Team at most a share of its RAM. <b>Skip it when busy</b>: leave it out of new jobs while its processor is busier than you set (phones report only HiveMind's own use). <b>Time off</b>: don't use it during the hours and days you pick, for example your work hours; a Big Model it helps with stops between answers when its time off begins, and you can reload without it.</p>
     </section>
 
     <section id="roles">
@@ -121,31 +122,50 @@
 
     <section id="big-model">
       <h2>5. Big Model</h2>
-      <p>For models too big for one device: the laptop keeps part of the model, the phones hold the rest, and every word passes through all of them over Wi‑Fi.</p>
+      <p>For models too big for one device: the laptop keeps part of the model, the phones hold the rest, and every word passes through all of them over the network.</p>
       <ol>
         <li>The model must be on the main device. The helpers don't need it: they receive their part when it starts (and keep it in a cache for next time).</li>
         <li><b>Big Model → 1 · Pick a model → 2 · Choose devices</b> (the suggestion uses the fewest devices that fit) <b>→ 3 · Check the fit → Start Big Model</b>.</li>
         <li>Chat as in Solo. <b>Stop and free devices</b> when done.</li>
       </ol>
-      <p>If a phone drops out (Wi‑Fi, battery), the chat is kept: <b>Reload without</b> it, or wait for it and retry.</p>
-      <p class="note">Faster: Settings → Big Model → <b>Draft model: Auto</b> (a small model of the same family on the laptop guesses words, and the big one checks them; the answers stay the same) and <b>Context in 8 bits</b>. Fewer devices is faster: each one adds a Wi‑Fi hop to every word.</p>
+      <p>If a phone drops out (network, battery), the chat is kept: <b>Reload without</b> it, or wait for it and retry.</p>
+      <p class="note">Faster: Settings → Big Model → <b>Draft model: Auto</b> (a small model of the same family on the laptop guesses words, and the big one checks them; the answers stay the same) and <b>Context in 8 bits</b>. Fewer devices is faster: each one adds a network hop to every word.</p>
     </section>
 
     <section id="team">
       <h2>6. Team</h2>
       <p>For long work: every device runs its own model on parts of the job, and one writes the final answer.</p>
       <ol>
-        <li><b>1 · Job type:</b> Long document / PDF, Research / web pages, Code / many files, Batch work (translate or classify many items), Multi-view (several "experts", then merge or vote).</li>
+        <li><b>1 · Job type:</b> <b>Ask the team</b> (say what you need in your own words; the lead splits it into tasks), Long document / PDF, Research / web pages, Code / many files, Batch work (translate or classify many items), Multi-view (several "experts", then merge or vote).</li>
         <li><b>2 · Input:</b> files (PDF, Word, Excel, PowerPoint, EPUB, text; scanned PDFs are read from their pictures), pasted text, web addresses or a folder of code.</li>
         <li><b>3 · Devices and their models</b>, <b>4 · Who writes the final answer</b> (the strongest model), then <b>Start job</b>.</li>
       </ol>
       <p>Results stay under <b>Past jobs</b> to reopen, copy or save. A notification tells you when a long job is done.</p>
+      <ul>
+        <li><b>Library:</b> the best excerpts from your documents go to every device with its task (see <a href="#knowledge">Knowledge</a>).</li>
+        <li><b>Web:</b> for tasks that need current facts, this device searches the web (your search words go to DuckDuckGo).</li>
+        <li><b>Check the answer:</b> the lead checks the final answer against the sources or the parts. A little slower.</li>
+        <li><b>Scheduled jobs:</b> a job runs by itself, for example every night. HiveMind must be running then; a missed job runs when it starts, up to 12 hours later.</li>
+        <li><b>Which device leads?</b> Statistics → <b>Benchmark</b> measures every device alone and all together, and tells you the fastest.</li>
+      </ul>
+    </section>
+
+    <section id="knowledge">
+      <h2>Knowledge: your documents</h2>
+      <p>HiveMind reads your documents once and keeps them as a <b>library</b> on your device: the text in pieces, plus an index for fast search. With each question, the best pieces go to the model, and the answer says where it found them ([1], [2]). It isn't training: the model's file doesn't change.</p>
+      <ol>
+        <li><b>Knowledge → New library</b>, then <b>Add files</b> (PDF, Word, Excel, PowerPoint, text, web pages).</li>
+        <li>In <b>Solo</b>, choose the library above the chat and ask. In <b>Team</b>, choose it next to the input.</li>
+        <li>Optional: download <b>EmbeddingGemma 300M</b> (0.3 GB) in Models for search by meaning. Without it, keyword search still works.</li>
+      </ol>
+      <p><b>Teach a fact</b> adds a fact, a correction or a good answer to the library. The ⋮ menu keeps a library in step with a folder, saves it as one file (<code>.hmlib</code>) to move it to another device, sends it to a device, or makes training data.</p>
+      <p><b>Your other devices</b> can search your libraries: only the pieces that match a question go to the device that asks, over the encrypted link, never whole documents. Switch sharing off in Knowledge to keep them on this device.</p>
     </section>
 
     <section id="connect">
       <h2>7. Connect: your AI for other apps</h2>
       <p><b>Local API:</b> Connect → switch it on. Tools that support Ollama or OpenAI (Open WebUI, Obsidian plugins, Continue, Home Assistant, scripts) use the address <code>http://127.0.0.1:11434</code> and the model <code>hivemind</code> (the loaded model). It also does pictures, tool calls and embeddings (download an embedding model such as Nomic Embed Text).</p>
-      <p><b>Other devices on the Wi‑Fi:</b> switch on "Allow other devices on the Wi‑Fi"; they need the key shown there. Apps on the same device never do.</p>
+      <p><b>Other devices on the network:</b> switch on "Allow other devices on the network"; they need the key shown there. Apps on the same device never do.</p>
       <p><b>If an app asks for a different model:</b> Settings → "If an app asks for another model": Ask, Switch or Refuse.</p>
     </section>
 
@@ -165,9 +185,10 @@
       <h2>8. Useful settings</h2>
       <ul>
         <li><b>Language:</b> System, English or Hrvatski.</li>
+        <li><b>Show tips:</b> the first time you open a screen, arrows point at its parts with a short explanation (<b>More</b> for details). Tap <b>?</b> at the top to see them again; <b>Show all again</b> brings every screen's tips back.</li>
         <li><b>Load the last model at start:</b> the API and Ask about text work right after a restart.</li>
         <li><b>Keep running when the window closes</b> and <b>Start with Windows</b>: the laptop keeps helping from the tray (next to the clock). Quit from the tray icon's menu.</li>
-        <li><b>Context size:</b> longer remembers more of the chat but needs more memory.</li>
+        <li><b>Context size:</b> longer remembers more of the chat but needs more memory. When a chat outgrows it, its beginning is summarized, so nothing is forgotten.</li>
         <li><b>Safety guards:</b> a helper pauses when too hot, and in Background mode at low battery.</li>
         <li><b>About:</b> the version and build date; it tells you when another device has a newer build.</li>
       </ul>
@@ -193,7 +214,7 @@
     <section id="trouble">
       <h2>Troubleshooting</h2>
       <ul>
-        <li><b>Devices don't find each other:</b> the same Wi‑Fi (not a guest network); on Windows allow HiveMind on private networks; or type the other device's address (shown on its pairing code) instead of "Found nearby".</li>
+        <li><b>Devices don't find each other:</b> the same network (not a guest network); on Windows allow HiveMind on private networks; or type the other device's address (shown on its pairing code) instead of "Found nearby".</li>
         <li><b>Android 17 phones:</b> allow HiveMind on your network when Android asks (<b>Nearby devices</b>). Said no? Devices → <b>Allow</b>, or Android's Settings → Apps → HiveMind → Permissions → Nearby devices → Allow.</li>
         <li><b>A phone stops helping:</b> <a href="#phones">Keep phones helping</a>; check the Dashboard for heat or battery pauses.</li>
         <li><b>The model doesn't fit or is very slow:</b> pick a smaller one ("Fits this device"), or use Big Model with helpers. Close other big apps.</li>

@@ -22,7 +22,7 @@
 
 <main>
   <h1>Kako instalirati HiveMind na računalo</h1>
-  <p class="muted">Oko 10 minuta. Trebaju ti računalo, mobitel s HiveMindom i jedna Wi‑Fi mreža za oba.</p>
+  <p class="muted">Oko 10 minuta. Trebaju ti računalo, mobitel s HiveMindom i jedna mreža za oba (Wi‑Fi ili kabel).</p>
   <p class="small muted">Nazivi u sustavu Windows navedeni su hrvatski, a u zagradi engleski, ako ti je Windows na engleskom.</p>
   <div class="tabs">
     <a href="#windows">1 · Instalacija na Windows</a>
@@ -107,7 +107,7 @@ sudo ufw allow 5353/udp</code></pre>
   <!-- ============================================================ Pairing -->
   <section class="part" id="pair">
     <h2>Uparivanje s mobitelom</h2>
-    <p>Mobitel i računalo spoji na <b>istu Wi‑Fi mrežu</b> i otvori HiveMind na oba. Računalo postaje <b>glavni uređaj</b> (pokreće modele), a mobitel njegov <b>pomoćnik</b>.</p>
+    <p>Mobitel i računalo spoji na <b>istu mrežu</b> i otvori HiveMind na oba. Računalo postaje <b>glavni uređaj</b> (pokreće modele), a mobitel njegov <b>pomoćnik</b>.</p>
     <ol class="steps">
       <li>
         <h3><span class="who phone">Mobitel</span>Prikaži kod za uparivanje</h3>
@@ -151,8 +151,8 @@ sudo ufw allow 5353/udp</code></pre>
     <details id="not-found">
       <summary>Mobitel i računalo se ne pronalaze</summary>
       <ul>
-        <li>Oba na <b>istoj Wi‑Fi mreži</b>, ne na mreži za goste, i HiveMind otvoren na oba.</li>
-        <li><b>Windows:</b> tvoja Wi‑Fi mreža mora biti <b>privatna</b>: Postavke → Mreža i internet → Wi‑Fi → tvoja mreža → <span class="ui">Privatna mreža</span> (Private network).</li>
+        <li>Oba na <b>istoj mreži</b>, ne na mreži za goste, i HiveMind otvoren na oba.</li>
+        <li><b>Windows:</b> tvoja mreža mora biti <b>privatna</b>: Postavke → Mreža i internet → Wi‑Fi (ili Ethernet) → tvoja mreža → <span class="ui">Privatna mreža</span> (Private network).</li>
         <li><b>Windows:</b> ako si kliknuo „Odustani” kad je Windows pitao za mrežu: Sigurnost sustava Windows → Vatrozid i zaštita mreže → <span class="ui">Dopusti aplikaciju kroz vatrozid</span> (Allow an app through firewall) → <span class="ui">Promijeni postavke</span> → označi <b>Privatno</b> pokraj svake stavke <b>hivemind</b> → U redu.</li>
         <li><b>Linux:</b> naredbe za <code>ufw</code> iz <a href="#linux">5. koraka</a>.</li>
         <li>Umjesto „Pronađeno u blizini” upiši adresu mobitela (prikazana je ispod koda za uparivanje).</li>

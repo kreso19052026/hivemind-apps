@@ -22,7 +22,7 @@
 
 <main>
   <h1>How to install HiveMind on your computer</h1>
-  <p class="muted">About 10 minutes. You need the computer, your phone with HiveMind, and one Wi‑Fi network for both.</p>
+  <p class="muted">About 10 minutes. You need the computer, your phone with HiveMind, and one network for both (Wi‑Fi or cable).</p>
   <div class="tabs">
     <a href="#windows">1 · Install on Windows</a>
     <a href="#linux">1 · Install on Linux</a>
@@ -105,7 +105,7 @@ sudo ufw allow 5353/udp</code></pre>
   <!-- ============================================================ Pairing -->
   <section class="part" id="pair">
     <h2>Pair with your phone</h2>
-    <p>Put the phone and the computer on the <b>same Wi‑Fi</b> and open HiveMind on both. The computer becomes the <b>main device</b> (it runs the models); the phone becomes its <b>helper</b>.</p>
+    <p>Put the phone and the computer on the <b>same network</b> and open HiveMind on both. The computer becomes the <b>main device</b> (it runs the models); the phone becomes its <b>helper</b>.</p>
     <ol class="steps">
       <li>
         <h3><span class="who phone">Phone</span>Show the pairing code</h3>
@@ -149,8 +149,8 @@ sudo ufw allow 5353/udp</code></pre>
     <details id="not-found">
       <summary>The phone and computer don't find each other</summary>
       <ul>
-        <li>Both on the <b>same Wi‑Fi</b>, not a guest network, and HiveMind open on both.</li>
-        <li><b>Windows:</b> your Wi‑Fi must be a <b>private</b> network: Settings → Network &amp; internet → Wi‑Fi → your network → <span class="ui">Private network</span>.</li>
+        <li>Both on the <b>same network</b>, not a guest network, and HiveMind open on both.</li>
+        <li><b>Windows:</b> your network must be a <b>private</b> network: Settings → Network &amp; internet → Wi‑Fi (or Ethernet) → your network → <span class="ui">Private network</span>.</li>
         <li><b>Windows:</b> if you clicked "Cancel" when Windows asked about the network: Windows Security → Firewall &amp; network protection → <span class="ui">Allow an app through firewall</span> → <span class="ui">Change settings</span> → tick <b>Private</b> next to every <b>hivemind</b> entry → OK.</li>
         <li><b>Linux:</b> the <code>ufw</code> lines in <a href="#linux">step 5</a>.</li>
         <li>Instead of "Found nearby", type the phone's address (shown under its pairing code).</li>
